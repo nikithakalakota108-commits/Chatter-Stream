@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chatterstream.controller.FollowListController"
+      spacing="0">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="center-header">
+        <VBox spacing="2">
+            <Label fx:id="titleLabel" text="Followers" styleClass="page-title"/>
+            <Label fx:id="subtitleLabel" text="Accounts connected to this profile" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="switchTabButton" text="View Following" styleClass="btn-outline-primary" onAction="#handleSwitchList"/>
+        <Button text="Back to Profile" styleClass="btn-secondary" onAction="#handleBackToProfile"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="clean-scroll">
+        <StackPane>
+            <padding>
+                <Insets top="20" right="24" bottom="28" left="24"/>
+            </padding>
+            <VBox spacing="14" maxWidth="650">
+                <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="error-banner"/>
+
+                <VBox fx:id="usersContainer" spacing="10"/>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</VBox>

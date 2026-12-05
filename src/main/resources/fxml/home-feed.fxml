@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chatterstream.controller.HomeFeedController"
+      spacing="0">
+
+    <!-- Feed Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="center-header">
+        <VBox spacing="2">
+            <Label text="Home Stream" styleClass="page-title"/>
+            <Label text="Latest thoughts, photos, and reels from you and accounts you follow" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshButton" text="Refresh" styleClass="btn-secondary" onAction="#handleRefresh"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="clean-scroll">
+        <StackPane>
+            <padding>
+                <Insets top="20" right="24" bottom="28" left="24"/>
+            </padding>
+            <VBox spacing="16" maxWidth="650">
+                <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="error-banner"/>
+
+                <!-- Post Composer Card -->
+                <VBox spacing="12" styleClass="composer-card">
+                    <HBox spacing="14" alignment="TOP_LEFT">
+                        <StackPane fx:id="composerAvatarContainer"/>
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <TextArea fx:id="postInputArea"
+                                      promptText="Start a thread, share a photo, or post a reel... (#hashtags supported)"
+                                      wrapText="true"
+                                      prefRowCount="3"
+                                      styleClass="composer-area"/>
+
+                            <!-- Photo / Animated Reel Preview -->
+                            <StackPane fx:id="imagePreviewContainer" visible="false" managed="false"
+                                       alignment="TOP_RIGHT" maxWidth="520" styleClass="post-image-frame">
+                                <ImageView fx:id="imagePreviewView" preserveRatio="true" fitWidth="520"/>
+                                <Button fx:id="removeImageButton" styleClass="media-remove-btn"
+                                        onAction="#handleRemoveMedia">
+                                    <StackPane.margin>
+                                        <Insets top="8" right="8"/>
+                                    </StackPane.margin>
+                                </Button>
+                            </StackPane>
+
+                            <!-- Video File Selected Badge -->
+                            <HBox fx:id="videoBadgeContainer" visible="false" managed="false"
+                                  alignment="CENTER_LEFT" spacing="10" styleClass="card-compact">
+                                <Label fx:id="videoBadgeTypeLabel" text="VIDEO" styleClass="video-badge"/>
+                                <Label fx:id="selectedMediaNameLabel" style="-fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
+                                <Button text="Remove" styleClass="btn-danger-ghost" onAction="#handleRemoveMedia"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <Region styleClass="composer-divider"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Button fx:id="attachPhotoButton" text="Photo" styleClass="btn-media-attach"
+                                onAction="#handleAttachPhoto"/>
+                        <Button fx:id="attachReelButton" text="Video / Reel" styleClass="btn-media-attach"
+                                onAction="#handleAttachReel"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="charCountLabel" text="0 / 280" styleClass="counter-normal"/>
+                        <Button fx:id="publishButton" text="Publish" styleClass="btn-primary" onAction="#handlePublish"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Social Feed -->
+                <VBox fx:id="feedContainer" spacing="14"/>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</VBox>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chatterstream.controller.SettingsController"
+      spacing="0">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="center-header">
+        <VBox spacing="2">
+            <Label text="Settings" styleClass="page-title"/>
+            <Label text="Manage appearance, notifications, and account security" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="clean-scroll">
+        <StackPane>
+            <padding>
+                <Insets top="20" right="24" bottom="28" left="24"/>
+            </padding>
+            <VBox spacing="18" maxWidth="650">
+                <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="error-banner"/>
+                <Label fx:id="successLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="success-banner"/>
+
+                <VBox spacing="14" styleClass="card">
+                    <Label text="Preferences" styleClass="section-title"/>
+
+                    <VBox spacing="8">
+                        <Label text="Theme" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="18">
+                            <fx:define>
+                                <ToggleGroup fx:id="themeToggleGroup"/>
+                            </fx:define>
+                            <RadioButton fx:id="lightThemeRadio" text="Light Mode" toggleGroup="$themeToggleGroup"/>
+                            <RadioButton fx:id="darkThemeRadio" text="Dark Mode" toggleGroup="$themeToggleGroup"/>
+                        </HBox>
+                    </VBox>
+
+                    <CheckBox fx:id="notificationsEnabledCheck" text="Receive notifications for new followers, likes, and comments"/>
+
+                    <HBox>
+                        <Button fx:id="savePreferencesButton" text="Save Preferences" styleClass="btn-primary" onAction="#handleSavePreferences"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="14" styleClass="card">
+                    <Label text="Change Password" styleClass="section-title"/>
+
+                    <GridPane hgap="14" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150" prefWidth="160"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Current Password" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <PasswordField fx:id="currentPasswordField" promptText="Enter current password" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="New Password" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <PasswordField fx:id="newPasswordField" promptText="Min 8 chars, letter + number" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Confirm Password" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <PasswordField fx:id="confirmPasswordField" promptText="Re-enter new password" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+
+                    <HBox>
+                        <Button fx:id="changePasswordButton" text="Update Password" styleClass="btn-primary" onAction="#handleChangePassword"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card">
+                    <Label text="Account &amp; Storage" styleClass="section-title"/>
+                    <Label fx:id="accountSummaryLabel" styleClass="text-muted"/>
+                    <Label fx:id="databasePathLabel" wrapText="true" styleClass="text-muted, text-small"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</VBox>

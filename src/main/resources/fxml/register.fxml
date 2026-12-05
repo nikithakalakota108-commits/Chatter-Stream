@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<GridPane xmlns="http://javafx.com/javafx/21"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.chatterstream.controller.RegisterController"
+          styleClass="auth-split-root">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="42"/>
+        <ColumnConstraints percentWidth="58"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+
+    <!-- Left Brand Showcase -->
+    <VBox spacing="24" alignment="CENTER_LEFT" styleClass="auth-hero" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <HBox alignment="CENTER_LEFT" spacing="14">
+            <StackPane prefWidth="50" prefHeight="50" maxWidth="50" maxHeight="50" styleClass="logo-badge">
+                <Label text="CS" styleClass="logo-badge-text"/>
+            </StackPane>
+            <VBox spacing="2">
+                <Label text="ChatterStream" styleClass="auth-hero-title"/>
+                <Label text="Your Thoughts. Your Stream." styleClass="auth-hero-tagline"/>
+            </VBox>
+        </HBox>
+
+        <Label text="Join a focused, distraction-free social space built for concise ideas and real conversations."
+               wrapText="true" maxWidth="380"
+               style="-fx-font-size: 15px; -fx-text-fill: #E2E8F0; -fx-line-spacing: 4;"/>
+
+        <VBox spacing="10" maxWidth="380">
+            <VBox spacing="3" styleClass="auth-hero-pill">
+                <Label text="Custom Profiles &amp; Avatars" styleClass="auth-hero-pill-title"/>
+                <Label text="Personalize your display name, bio, accent color, or profile photo."
+                       wrapText="true" styleClass="auth-hero-pill-desc"/>
+            </VBox>
+            <VBox spacing="3" styleClass="auth-hero-pill">
+                <Label text="Explore &amp; Trending Hashtags" styleClass="auth-hero-pill-title"/>
+                <Label text="Follow accounts, discover trending topics, and track community stats."
+                       wrapText="true" styleClass="auth-hero-pill-desc"/>
+            </VBox>
+        </VBox>
+    </VBox>
+
+    <!-- Right Registration Form -->
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="clean-scroll, auth-form-pane"
+                GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <StackPane>
+            <padding>
+                <Insets top="24" right="32" bottom="24" left="32"/>
+            </padding>
+            <VBox alignment="CENTER_LEFT" maxWidth="480" spacing="18" styleClass="auth-card">
+                <VBox spacing="4">
+                    <Label text="Create your account" styleClass="brand-title"/>
+                    <Label text="Get started in under a minute" styleClass="brand-tagline"/>
+                </VBox>
+
+                <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="error-banner"/>
+
+                <GridPane hgap="12" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Full Name" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="fullNameField" promptText="e.g. Aarav Sharma"/>
+                    </VBox>
+
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Username" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="usernameField" promptText="e.g. aarav_dev"/>
+                    </VBox>
+
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                        <Label text="Email Address" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="emailField" promptText="you@example.com"/>
+                    </VBox>
+
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label text="Password" style="-fx-font-weight: bold;"/>
+                        <PasswordField fx:id="passwordField" promptText="Min 8 chars, letter + number"/>
+                    </VBox>
+
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Label text="Confirm Password" style="-fx-font-weight: bold;"/>
+                        <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password"/>
+                    </VBox>
+                </GridPane>
+
+                <Region prefHeight="2"/>
+
+                <Button fx:id="registerButton" text="Create Account" maxWidth="Infinity" defaultButton="true"
+                        styleClass="btn-primary" style="-fx-padding: 11 20 11 20; -fx-font-size: 14px;"
+                        onAction="#handleRegister"/>
+
+                <HBox alignment="CENTER" spacing="6">
+                    <Label text="Already have an account?" styleClass="text-muted"/>
+                    <Button text="Sign in" styleClass="link-button" onAction="#handleGoToLogin"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</GridPane>

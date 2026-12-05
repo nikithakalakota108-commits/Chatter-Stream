@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chatterstream.controller.NotificationsController"
+      spacing="0">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="center-header">
+        <VBox spacing="2">
+            <Label text="Notifications" styleClass="page-title"/>
+            <Label text="New followers, likes, and comments on your posts" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="markAllReadButton" text="Mark all as read" styleClass="btn-outline-primary" onAction="#handleMarkAllRead"/>
+        <Button text="Refresh" styleClass="btn-secondary" onAction="#handleRefresh"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="clean-scroll">
+        <StackPane>
+            <padding>
+                <Insets top="20" right="24" bottom="28" left="24"/>
+            </padding>
+            <VBox spacing="12" maxWidth="650">
+                <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="error-banner"/>
+
+                <VBox fx:id="notificationsContainer" spacing="10"/>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</VBox>
